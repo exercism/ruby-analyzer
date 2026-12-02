@@ -23,8 +23,9 @@ for test_dir in tests/*/*; do
 
     bin/run.sh "${test_slug}" "${test_dir_path}" "${test_dir_path}"
 
-    echo "${test_dir_name}: comparing analysis.json to expected_analysis.json"
-    if ! diff "${results_file_path}" "${expected_results_file_path}"; then
+    [ "$1" = update ] && cp "${results_file_path}" "${expected_results_file_path}"
+    echo "${test_dir_name}: comparing expected_analysis.json to analysis.json"
+    if ! diff "${expected_results_file_path}" "${results_file_path}"; then
         exit_code=1
     fi
 done
