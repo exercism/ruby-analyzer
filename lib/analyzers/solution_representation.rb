@@ -43,6 +43,13 @@ class SolutionRepresentation
   end
 
   def root_node
-    @root_node ||= Prism::Translation::RubyParser.parse(code_to_analyze)
+    @root_node ||= begin
+      buffer        = Parser::Source::Buffer.new(nil)
+      buffer.source = code_to_analyze
+      builder       = RuboCop::AST::BuilderPrism.new
+      parser        = Prism::Translation::Parser40.new(builder)
+
+      parser.parse(buffer)
+    end
   end
 end

@@ -15,7 +15,14 @@ require "analyzer"
 
 class Minitest::Test
   def parse_ast(source)
-    @parse_ast ||= Prism::Translation::RubyParser.parse(source)
+    @parse_ast ||= begin
+      buffer        = Parser::Source::Buffer.new(nil)
+      buffer.source = source
+      builder       = RuboCop::AST::BuilderPrism.new
+      parser        = Prism::Translation::Parser40.new(builder)
+
+      parser.parse(buffer)
+    end
   end
 
   def extract_module_from_ast(source, classname = "TestModule")

@@ -78,7 +78,6 @@ GEM
     ruby-progressbar (1.13.0)
     ruby2_keywords (0.0.5)
     securerandom (0.4.1)
-    sexp_processor (4.17.5)
     simplecov (0.17.1)
       docile (~> 1.1)
       json (>= 1.8, < 3)
@@ -100,13 +99,13 @@ DEPENDENCIES
   minitest-stub-const
   mocha
   mutex_m
+  parser
   pry
   rake
   rubocop
   rubocop-ast
   rubocop-minitest
   rubocop-performance
-  sexp_processor
   simplecov (~> 0.17.0)
 
 BUNDLED WITH
