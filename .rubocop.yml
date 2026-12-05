@@ -87,6 +87,11 @@ Style/RedundantSelf:
 Style/ZeroLengthPredicate:
   Enabled: false
 
+# The tests use %q{} for Ruby source that contains double quotes
+# and #{}, so the source needs no escaping.
+Style/RedundantPercentQ:
+  Enabled: false
+
 # I don't mind this being enabled if
 # someone fixes all the fails.
 Style/ClassAndModuleChildren:
