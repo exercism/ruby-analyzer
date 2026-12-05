@@ -78,19 +78,74 @@ module SA
     end
 
     def test_lvar_fails_without_lvar
-      skip
+      source = '
+        def foobar(name)
+          "name"
+        end
+      '
+      method_ast = extract_method_from_ast(source)
+      refute Helpers.lvar?(method_ast.body, :name)
     end
 
     def test_lvar_fails_with_incorrectly_named_lvar
-      skip
+      source = '
+        def foobar(other)
+          other
+        end
+      '
+      method_ast = extract_method_from_ast(source)
+      refute Helpers.lvar?(method_ast.body, :name)
     end
 
     def test_lvar_succeeds_with_correct_lvar
-      skip
+      source = '
+        def foobar(name)
+          name
+        end
+      '
+      method_ast = extract_method_from_ast(source)
+      assert Helpers.lvar?(method_ast.body, :name)
     end
 
     def test_extract_conditional_clause_returns_correct_clause
-      skip
+      source = '
+        def foobar(name)
+          if name.nil?
+            "you"
+          end
+        end
+      '
+      if_ast = extract_method_from_ast(source).body
+      expected = s(:send, s(:lvar, :name), :nil?)
+      assert_equal expected, Helpers.extract_conditional_clause(if_ast)
+    end
+
+    def test_extract_conditional_clause_unwraps_brackets
+      source = '
+        def foobar(name)
+          if (name.nil?)
+            "you"
+          end
+        end
+      '
+      if_ast = extract_method_from_ast(source).body
+      expected = s(:send, s(:lvar, :name), :nil?)
+      assert_equal expected, Helpers.extract_conditional_clause(if_ast)
+    end
+
+    def test_extract_conditional_clause_raises_with_multiple_statements_in_brackets
+      source = '
+        def foobar(name)
+          if (foo; bar)
+            "you"
+          end
+        end
+      '
+      if_ast = extract_method_from_ast(source).body
+      error = assert_raises(RuntimeError) do
+        Helpers.extract_conditional_clause(if_ast)
+      end
+      assert_equal "Complex conditional clause", error.message
     end
   end
 end
