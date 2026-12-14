@@ -5,23 +5,17 @@ class TwoFerTest < AnalyzerTest
     @exercise_slug = 'two-fer'
   end
 
+  # Runs every two-fer solution in the smoke tests (tests/two-fer)
+  # and checks the analysis matches its expected_analysis.json.
   def test_fixtures
-    skip
-    fixtures_dir = File.expand_path("#{__FILE__}/../../fixtures/two-fer/")
-    tmp_dir = File.expand_path("#{__FILE__}/../../../tmp/test/two-fer-fixtures/")
-    FileUtils.rm_rf(tmp_dir)
-    FileUtils.mkdir_p(tmp_dir)
-    FileUtils.cp_r("#{fixtures_dir}/.", tmp_dir)
+    fixtures = Dir[File.expand_path("../../tests/two-fer/*/two_fer.rb", __dir__)]
+    refute_empty fixtures
 
-    Dir.foreach(tmp_dir).each do |id|
-      next if [".", ".."].include?(id)
-      next unless File.exist?("#{tmp_dir}/#{id}/analysis.json")
+    fixtures.each do |solution_path|
+      dir = File.dirname(solution_path)
+      expected = JSON.parse(File.read(File.join(dir, "expected_analysis.json")))
 
-      actual = TwoFer::Analyze.(File.read("#{tmp_dir}/#{id}/two_fer.rb"))
-      expected = JSON.parse(File.read("#{tmp_dir}/#{id}/analysis.json"))
-
-      assert_equal expected['status'].to_s, actual["status"].to_s
-      assert_equal expected['comments'], actual["comments"]
+      assert_equal expected, analysis_results(File.read(solution_path)), File.basename(dir)
     end
   end
 

@@ -40,16 +40,10 @@ module SA
     def self.extract_conditional_clause(loc)
       conditional = loc.children[0]
 
-      if conditional.begin_type?
-        if conditional.children.size == 1
-          conditional.children.first
-        else
-          conditional.pry
-          raise "Complex conditional clause"
-        end
-      else
-        conditional
-      end
+      return conditional unless conditional.begin_type?
+      raise "Complex conditional clause" unless conditional.children.size == 1
+
+      conditional.children.first
     end
   end
 end
