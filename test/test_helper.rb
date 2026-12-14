@@ -18,8 +18,8 @@ class Minitest::Test
     @parse_ast ||= begin
       buffer        = Parser::Source::Buffer.new(nil)
       buffer.source = source
-      builder       = RuboCop::AST::Builder.new
-      parser        = Parser::CurrentRuby.new(builder)
+      builder       = RuboCop::AST::BuilderPrism.new
+      parser        = Prism::Translation::Parser40.new(builder)
 
       parser.parse(buffer)
     end

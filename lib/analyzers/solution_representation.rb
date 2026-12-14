@@ -46,8 +46,8 @@ class SolutionRepresentation
     @root_node ||= begin
       buffer        = Parser::Source::Buffer.new(nil)
       buffer.source = code_to_analyze
-      builder       = RuboCop::AST::Builder.new
-      parser        = Parser::CurrentRuby.new(builder)
+      builder       = RuboCop::AST::BuilderPrism.new
+      parser        = Prism::Translation::Parser40.new(builder)
 
       parser.parse(buffer)
     end
